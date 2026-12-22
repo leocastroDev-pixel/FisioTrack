@@ -140,5 +140,19 @@ const CAP={panel:"Panel: pacientes, citas de hoy, pagos pendientes y la próxima
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x===b));const k=b.dataset.k;document.getElementById("shot").src=SRC[k];document.getElementById("cap").textContent=CAP[k]});
 document.getElementById("shot").src=SRC.panel;document.getElementById("cap").textContent=CAP.panel;
 </script>
+<audio id="musicaFondo" loop>
+  <source src="audio/fondo.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+document.addEventListener("click", function iniciarAudio() {
+  const musica = document.getElementById("musicaFondo");
+  musica.volume = 0.12;
+
+  musica.play().catch(() => {});
+
+  document.removeEventListener("click", iniciarAudio);
+}, { once: true });
+</script>
 </body>
 </html>
